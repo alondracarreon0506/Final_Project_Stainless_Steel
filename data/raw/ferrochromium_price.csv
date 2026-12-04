@@ -1,0 +1,17 @@
+year,ferrochromium_price_usd_per_lb,source,grade_bracket,publication,notes
+2010,1.2609,Platts Metals Week,50-55% Cr,Minerals Yearbook 2010,
+2011,1.15,Ryan's Notes,49-51% Cr,Minerals Yearbook 2011,Source changed from Platts Metals Week to Ryan's Notes starting this year
+2012,1.0791,Ryan's Notes,49-51% Cr,Minerals Yearbook 2012,
+2013,0.99571,Ryan's Notes,49-51% Cr,Minerals Yearbook 2013,
+2014,1.14,Ryan's Notes,60-70% Cr,Minerals Yearbook 2014,
+2015,1.0841,CRU Prices Notes,60-70% Cr,Minerals Yearbook 2015,
+2016,0.95,CRU Group,60-70% Cr,Minerals Yearbook 2016,Grade bracket changed from 49-51% Cr to 47-55% Cr; source relabeled CRU Group
+2017,1.4504,CRU Group,60-70% Cr,Minerals Yearbook 2017,
+2018,1.37,CRU Group,60-70% Cr,Minerals Yearbook 2018,
+2019,1,CRU Group,60-70% Cr,Minerals Yearbook 2019,
+2020,0.9,CRU Group,62-70% Cr,Minerals Yearbook 2020,Grade bracket changed from 47-55% Cr to 62-70% Cr
+2021,1.56,CRU Group,62-70% Cr,Minerals Yearbook 2021,
+2022,3.21,CRU Group,62-70% Cr,Minerals Yearbook 2022,
+2023,2.55,Argus Media,62-70% Cr,Minerals Yearbook 2023,Source changed from CRU Group to Argus Media
+2024,1.76,Argus Media,62-70% Cr,Mineral Commodity Summaries 2026 (revised figure),
+2025,1.6,Argus Media,62-70% Cr,Mineral Commodity Summaries 2026 (preliminary estimate),Preliminary/estimated figure; subject to revision in next year's report
