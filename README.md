@@ -4,7 +4,7 @@ A decision-support tool for procurement engineers in steel manufacturing plants:
 
 | | |
 |---|---|
-| **Live dashboard** | https://YOUR-APP-NAME.streamlit.app *(replace with the deployed Streamlit URL)* |
+| **Live dashboard** | https://stainless-steel-forecast-6kfrfe2ave4kaymxyaz3so.streamlit.app/ |
 | **Dashboard code** | https://github.com/alondracarreon0506/Stainless-Steel-Forecast *(separate repository with the Streamlit app)* |
 | **This repository** | Analysis: data, Jupyter notebooks, and the method behind the dashboard |
 
