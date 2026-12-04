@@ -192,4 +192,4 @@ then open and run the notebooks from that folder (the paths inside the notebooks
 
 Federal Reserve Bank of St. Louis (FRED), U.S. Bureau of Labor Statistics, International Monetary Fund, U.S. Energy Information Administration, U.S. Census Bureau (USA Trade Online), Federal Reserve Bank of Dallas, U.S. Geological Survey, and the federal proclamations and legal summaries cited in `data/raw/section_232_events.csv`. Forecasting uses [Prophet](https://facebook.github.io/prophet/).
 
-*Author: Alondra Carreon and Calissa Leong. Course/organization: RCEL 506 - STATS & DATA FOR ENGINEERS
+Author: Alondra Carreon and Calissa Leong. Course/organization: RCEL 506 - STATS & DATA FOR ENGINEERS 
