@@ -186,10 +186,10 @@ then open and run the notebooks from that folder (the paths inside the notebooks
 - **Houston price is a benchmark, not a forecast.** The PPI and the Houston import price move together in levels (correlation 0.69) but month-to-month changes are almost unrelated (0.09), and the 24-month rolling correlation is unstable and sometimes negative.
 - **Import price is not a quote.** Customs value excludes duties and freight, covers flat-rolled and semi-finished products, and has no pipe/tube detail; the High 2024-2026 row has only 4 months.
 - **Manual updates.** Houston imports and the tariff events file are updated by hand; the nickel series must reach the latest PPI month to unlock the third forecast month.
-- **Next steps:** landed-cost estimate (import price x (1 + tariff rate)), nickel context inside each regime, sensitivity of the regime cut points, and use of the exports file.
+
 
 ## 9. Data sources and acknowledgements
 
 Federal Reserve Bank of St. Louis (FRED), U.S. Bureau of Labor Statistics, International Monetary Fund, U.S. Energy Information Administration, U.S. Census Bureau (USA Trade Online), Federal Reserve Bank of Dallas, U.S. Geological Survey, and the federal proclamations and legal summaries cited in `data/raw/section_232_events.csv`. Forecasting uses [Prophet](https://facebook.github.io/prophet/).
 
-*Author: YOUR NAME. Course/organization: YOUR COURSE OR ORGANIZATION.*
+*Author: Alondra Carreon and Calissa Leong. Course/organization: RCEL 506 - STATS & DATA FOR ENGINEERS
