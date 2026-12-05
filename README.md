@@ -55,6 +55,18 @@ All numbers are from the notebooks in this repository (data through August 2026;
 
 Two months ahead, the same model reaches MAE 2.38 (RMSE 3.16, R2 0.799).
 
+**What drives the forecast, and how often the regime is right** (notebook 04, section 6; same 80/20 split)
+
+| Model variant | MAE 1 month ahead | MAE 2 months ahead |
+|---|---|---|
+| No regressors | 1.72 | 2.63 |
+| Tariff window only | 1.73 | 2.77 |
+| Nickel (lag 2) only | 1.55 | 2.38 |
+| **Nickel (lag 2) + tariff window** (dashboard model) | **1.50** | **2.31** |
+
+- **Feature importance.** Nickel is the input that matters: a 1% nickel change is followed, two months later, by about +0.13 points of monthly PPI change (a typical nickel swing is worth about 0.9 points). The tariff window adds about +0.9 points per month while it is active, but it is active in only 12 of 189 months and rests on 3 events; on its own it does not improve the forecast, and on top of nickel it adds only a small gain. It is treated as a what-if scenario.
+- **Confusion matrix (regime Low / Medium / High).** Over the 38 test months (33 Medium, 5 High, no Low), the 1-month forecast named the right regime in 36 months (94.7%) and the 2-month forecast in 35 (92.1%). Every wrong month had an actual PPI within about 2 points of the 150 line, which is why the dashboard flags forecasts within 4 points of a cut point. The High class has only 5 test months, so read these percentages as rough.
+
 The edge over the simple baselines is real but **small** (about 5% to 7% lower error one month ahead). The PPI is slow-moving, so last month's value is already a strong forecast; the value of the model is mainly in direction and in flagging when the PPI is about to cross a regime boundary. Errors grow with the horizon, so forecasts near a cut point (100 or 150) should be read as "could be either side".
 
 **Houston price per kg by PPI regime** (customs value, in August 2026 dollars; notebook 04)
@@ -90,7 +102,7 @@ A $3.50 quote is "Cheap" against all High months since 2016 but "Expensive" agai
 │   ├── 01_naive_baselines.ipynb                  # simple benchmarks any model must beat
 │   ├── 02_prophet_nickel_ppi.ipynb               # Prophet, nickel lag analysis, Prophet + nickel
 │   ├── 03_houston_import_prices.ipynb            # Houston $/kg, PPI vs Houston, PPI regimes
-│   └── 04_hybrid_forecast_and_price_ranges.ipynb # 3-month hybrid forecast, price ranges, quote check
+│   └── 04_hybrid_forecast_and_price_ranges.ipynb # 3-month hybrid forecast, price ranges, quote check, feature importance, regime confusion matrix
 └── data/
     ├── README.md                                 # every file: source, frequency, range, how to refresh
     ├── raw/                                      # original downloads (11 files)
@@ -106,7 +118,7 @@ The notebooks are committed **with their outputs** (tables and charts), so resul
 | `01_naive_baselines` | How well do very simple rules forecast the PPI? |
 | `02_prophet_nickel_ppi` | Does Prophet, with nickel as an early signal, beat those rules? |
 | `03_houston_import_prices` | How do Houston import prices relate to the PPI, and how are the regimes defined? |
-| `04_hybrid_forecast_and_price_ranges` | What is the 3-month outlook, the price range per regime, and is a quote fair? |
+| `04_hybrid_forecast_and_price_ranges` | What is the 3-month outlook, the price range per regime, and is a quote fair? Which inputs drive the forecast, and how often is the regime right? |
 
 ## 5. Data
 
