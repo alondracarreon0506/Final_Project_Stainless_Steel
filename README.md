@@ -67,7 +67,7 @@ Two months ahead, the same model reaches MAE 2.38 (RMSE 3.16, R2 0.799).
 - **Feature importance.** Nickel is the input that matters: a 1% nickel change is followed, two months later, by about +0.13 points of monthly PPI change (a typical nickel swing is worth about 0.9 points). The tariff window adds about +0.9 points per month while it is active, but it is active in only 12 of 189 months and rests on 3 events; on its own it does not improve the forecast, and on top of nickel it adds only a small gain. It is treated as a what-if scenario.
 - **Confusion matrix (regime Low / Medium / High).** Over the 38 test months (33 Medium, 5 High, no Low), the 1-month forecast named the right regime in 36 months (94.7%) and the 2-month forecast in 35 (92.1%). Every wrong month had an actual PPI within about 2 points of the 150 line, which is why the dashboard flags forecasts within 4 points of a cut point. The High class has only 5 test months, so read these percentages as rough.
 
-The edge over the simple baselines is real but **small** (about 5% to 7% lower error one month ahead). The PPI is slow-moving, so last month's value is already a strong forecast; the value of the model is mainly in direction and in flagging when the PPI is about to cross a regime boundary. Errors grow with the horizon, so forecasts near a cut point (100 or 150) should be read as "could be either side".
+The edge over the simple baselines is **small** (about 5% to 7% lower error one month ahead) and, against the strongest baseline, **not statistically significant**. In a paired test on the 38 test months (notebook 04, section 7) the model is closer than "last value + 12-month average change" in 22 months, with an average gain of 0.12 index points; the 95% range of that gain (-0.28 to +0.52) includes zero, and the paired bootstrap and Wilcoxon tests give one-sided p-values of 0.27 and 0.22. The model is clearly better than the historical mean and exponential smoothing, but against the best simple rule it is at least as accurate rather than provably more accurate. The PPI is slow-moving, so last month's value is already a strong forecast; the value of the model is mainly in direction and in flagging when the PPI is about to cross a regime boundary. Errors grow with the horizon, so forecasts near a cut point (100 or 150) should be read as "could be either side".
 
 **Houston price per kg by PPI regime** (customs value, in August 2026 dollars; notebook 04)
 
@@ -102,10 +102,11 @@ A $3.50 quote is "Cheap" against all High months since 2016 but "Expensive" agai
 │   ├── 01_naive_baselines.ipynb                  # simple benchmarks any model must beat
 │   ├── 02_prophet_nickel_ppi.ipynb               # Prophet, nickel lag analysis, Prophet + nickel
 │   ├── 03_houston_import_prices.ipynb            # Houston $/kg, PPI vs Houston, PPI regimes
-│   └── 04_hybrid_forecast_and_price_ranges.ipynb # 3-month hybrid forecast, price ranges, quote check, feature importance, regime confusion matrix
+│   ├── 04_hybrid_forecast_and_price_ranges.ipynb # 3-month hybrid forecast, price ranges, quote check, feature importance, regime confusion matrix, significance test
+│   └── 05_trade_and_employment_visualizations.ipynb # Houston imports vs exports, CPI, and employment context charts (midterm graphs)
 └── data/
     ├── README.md                                 # every file: source, frequency, range, how to refresh
-    ├── raw/                                      # original downloads (11 files)
+    ├── raw/                                      # original downloads (15 files)
     └── processed/
         └── houston_monthly_import_price.csv      # created by notebook 03, read by notebook 04
 ```
@@ -114,11 +115,12 @@ The notebooks are committed **with their outputs** (tables and charts), so resul
 
 | Notebook | Question it answers |
 |---|---|
-| `00_exploratory_data_visualizations` | What does each dataset look like, how do nickel, scrap, inflation and the tariff events relate to the PPI? |
+| `00_exploratory_data_visualizations` | What does each dataset look like, how do nickel, scrap, inflation and the tariff events relate to the PPI, and did the PPI rise faster during the tariff windows? |
 | `01_naive_baselines` | How well do very simple rules forecast the PPI? |
 | `02_prophet_nickel_ppi` | Does Prophet, with nickel as an early signal, beat those rules? |
 | `03_houston_import_prices` | How do Houston import prices relate to the PPI, and how are the regimes defined? |
-| `04_hybrid_forecast_and_price_ranges` | What is the 3-month outlook, the price range per regime, and is a quote fair? Which inputs drive the forecast, and how often is the regime right? |
+| `04_hybrid_forecast_and_price_ranges` | What is the 3-month outlook, the price range per regime, and is a quote fair? Which inputs drive the forecast, how often is the regime right, and is the gain over the best baseline statistically significant? |
+| `05_trade_and_employment_visualizations` | How much stainless steel moves through Houston, do imports and exports move together, and how does regional and national employment compare? (context charts, not used by the models) |
 
 ## 5. Data
 
@@ -130,7 +132,7 @@ The repository contains every dataset the notebooks use, in `data/raw/`, so noth
 | Houston stainless steel imports (value and kilograms, HTS 7218 / 7219 / 7220, customs district 53) | U.S. Census Bureau, USA Trade Online |
 | Section 232 tariff events (14 actions, 2018 to 2025) | Hand-built from federal proclamations; source URL in every row |
 | Other candidate series (scrap PPI, WTI, Texas natural gas, Texas manufacturing index, ferrochromium) | FRED, EIA, USGS; visualized in notebook 00 and tested during development, not used by the final models |
-| Houston stainless steel exports | U.S. Census Bureau, USA Trade Online; collected, not used yet |
+| Houston stainless steel exports; employment series (Houston and U.S. construction, manufacturing, mining) | U.S. Census Bureau, USA Trade Online; FRED (BLS). Used only for the context charts of notebook 05, not by the models |
 
 Important about the Houston data: it covers flat-rolled and semi-finished stainless steel only (no pipe/tube codes), has no country detail, and uses customs value, which excludes tariffs, freight and insurance.
 
@@ -152,7 +154,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Open the `notebooks/` folder and run the notebooks **in order, 00 to 04**, each with *Kernel > Restart & Run All*. Notebook 03 creates `data/processed/houston_monthly_import_price.csv`, which notebook 04 needs. (Notebooks 00, 01 and 02 are independent of the others.) Notebook 00 ends with an optional year dropdown that needs a live Jupyter session; the two static charts above it show the same view.
+Open the `notebooks/` folder and run the notebooks **in order, 00 to 04** (notebook 05 holds context charts and can be run at any time), each with *Kernel > Restart & Run All*. Notebook 03 creates `data/processed/houston_monthly_import_price.csv`, which notebook 04 needs. (Notebooks 00, 01, 02 and 05 are independent of the others.) Notebook 00 ends with an optional year dropdown that needs a live Jupyter session; the two static charts above it show the same view.
 
 Or run everything from the command line:
 
@@ -161,7 +163,7 @@ cd notebooks
 jupyter nbconvert --to notebook --execute --inplace \
     00_exploratory_data_visualizations.ipynb 01_naive_baselines.ipynb \
     02_prophet_nickel_ppi.ipynb 03_houston_import_prices.ipynb \
-    04_hybrid_forecast_and_price_ranges.ipynb
+    04_hybrid_forecast_and_price_ranges.ipynb 05_trade_and_employment_visualizations.ipynb
 ```
 
 **Google Colab:** in a new notebook run
@@ -182,7 +184,7 @@ then open and run the notebooks from that folder (the paths inside the notebooks
 
 ## 7. Method in brief
 
-0. **Exploration** (notebook 00). Charts of every series, year-over-year growth, the cross-correlation between nickel and the PPI (strongest at a lead of 2 months, r = 0.72) and the tariff timeline. This is where the choice of nickel as the signal and of the tariff events as a scenario switch comes from.
+0. **Exploration** (notebook 00). Charts of every series, year-over-year growth, the cross-correlation between nickel and the PPI (strongest at a lead of 2 months, r = 0.72) and the tariff timeline. In the three tariff windows the PPI rose about 1.2% per month on average against 0.2% in other months. This is where the choice of nickel as the signal and of the tariff events as a scenario switch comes from.
 1. **Target and split.** Monthly PPI, split 80/20 in time order (151 train months, 38 test months). No shuffling.
 2. **Baselines first** (notebook 01), so that the model's value is measured, not assumed.
 3. **Nickel lag analysis** (notebook 02). The correlation between the PPI monthly % change and the nickel % change *k* months earlier peaks at **k = 2** in every sub-period (2011-2015, 2016-2020, 2021-2026).
@@ -193,7 +195,7 @@ then open and run the notebooks from that folder (the paths inside the notebooks
 
 ## 8. Limitations and next steps
 
-- **Small forecasting edge.** One-month MAE is about 1.55 index points versus 1.62 to 1.66 for the best simple rules. Do not read the PPI forecast as precise.
+- **Small forecasting edge.** One-month MAE is about 1.5 index points versus 1.62 to 1.66 for the best simple rules, and the difference is not statistically significant (notebook 04, section 7). Do not read the PPI forecast as precise.
 - **Three main tariff events.** The tariff effect is a historical average from only three episodes; it is a scenario switch, not a prediction.
 - **Houston price is a benchmark, not a forecast.** The PPI and the Houston import price move together in levels (correlation 0.69) but month-to-month changes are almost unrelated (0.09), and the 24-month rolling correlation is unstable and sometimes negative.
 - **Import price is not a quote.** Customs value excludes duties and freight, covers flat-rolled and semi-finished products, and has no pipe/tube detail; the High 2024-2026 row has only 4 months.
